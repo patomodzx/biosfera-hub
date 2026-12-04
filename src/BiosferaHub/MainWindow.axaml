@@ -1,0 +1,351 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:BiosferaHub.ViewModels"
+        xmlns:models="using:BiosferaHub.Models"
+        mc:Ignorable="d"
+        x:Class="BiosferaHub.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Biosfera Hub"
+        Width="1360" Height="860"
+        MinWidth="1020" MinHeight="700"
+        Background="#F3F5EF"
+        Opened="OnWindowOpened"
+        Closed="OnWindowClosed">
+  <Window.Styles>
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#DDE8DF" />
+      <Setter Property="Padding" Value="16,13" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="Button.nav:pointerover">
+      <Setter Property="Background" Value="#31594D" />
+    </Style>
+    <Style Selector="Button.nav.selected">
+      <Setter Property="Background" Value="#406B58" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#2E5B49" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+      <Setter Property="Padding" Value="16,11" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="#244A3B" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#E8EEE6" />
+      <Setter Property="Foreground" Value="#2E5B49" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.secondary:pointerover">
+      <Setter Property="Background" Value="#DCE7DA" />
+    </Style>
+    <Style Selector="Button.warning">
+      <Setter Property="Background" Value="#F6EBDD" />
+      <Setter Property="Foreground" Value="#805B31" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.warning:pointerover">
+      <Setter Property="Background" Value="#F0DFC9" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="64,*">
+    <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E5E9E2" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="250,*,Auto" Margin="24,0">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
+          <Grid Width="34" Height="34">
+            <Ellipse Fill="#2E5B49" />
+            <Ellipse Width="13" Height="20" Fill="#B9D29A" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
+              <Ellipse.RenderTransform><RotateTransform Angle="-34" /></Ellipse.RenderTransform>
+            </Ellipse>
+            <Border Width="2" Height="18" Background="#E7EFE1" CornerRadius="2" RenderTransformOrigin="50%,50%">
+              <Border.RenderTransform><RotateTransform Angle="36" /></Border.RenderTransform>
+            </Border>
+          </Grid>
+          <TextBlock Text="Biosfera Hub" Foreground="#263A32" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="CENTRO DE CONTROL" FontSize="11" FontWeight="SemiBold" LetterSpacing="1.4" Foreground="#7B867F" VerticalAlignment="Center" />
+        <Border Grid.Column="2" Background="#EFF4EC" CornerRadius="20" Padding="12,7" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse Width="8" Height="8" Fill="#6A946C" VerticalAlignment="Center" />
+            <TextBlock Text="ANÁLISIS LOCAL · SIN TELEMETRÍA" FontSize="10" FontWeight="SemiBold" Foreground="#45624D" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="248,*">
+      <Border Grid.Column="0" Background="#25483D">
+        <Grid RowDefinitions="*,Auto" Margin="14,24,14,18">
+          <StackPanel Grid.Row="0" Spacing="8">
+            <TextBlock Text="TU EQUIPO" Foreground="#AFC3B5" FontSize="10" FontWeight="Bold" LetterSpacing="1.3" Margin="12,0,0,8" />
+            <Button x:Name="DashboardButton" Classes="nav selected" Content="◉   Resumen" Click="OnDashboardClick" />
+            <Button x:Name="StartupButton" Classes="nav" Content="↗   Aplicaciones de inicio" Click="OnStartupClick" />
+            <Button x:Name="BrowsersButton" Classes="nav" Content="◎   Navegadores" Click="OnBrowsersClick" />
+            <Button x:Name="StorageButton" Classes="nav" Content="▤   Almacenamiento" Click="OnStorageClick" />
+            <Border Height="1" Background="#456458" Margin="8,14" />
+            <TextBlock Text="ASISTENCIA" Foreground="#AFC3B5" FontSize="10" FontWeight="Bold" LetterSpacing="1.3" Margin="12,0,0,8" />
+            <Button x:Name="AiButton" Classes="nav" Content="✳   Inteligencia local" Click="OnAiClick" />
+          </StackPanel>
+          <Border Grid.Row="1" Background="#31564A" CornerRadius="12" Padding="13">
+            <StackPanel Spacing="5">
+              <TextBlock Text="Cambios prudentes" Foreground="#F0F4EF" FontSize="12" FontWeight="SemiBold" />
+              <TextBlock Text="Biosfera explica cada acción y evita tocar el sistema sin tu confirmación." Foreground="#CAD8CE" FontSize="11" TextWrapping="Wrap" LineHeight="17" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="36,28,36,36">
+          <StackPanel IsVisible="{Binding IsDashboardVisible}" Spacing="24">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Tu PC, bajo control." FontSize="30" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Una vista clara de tu equipo. Las métricas se leen localmente y no se envían a ningún servicio." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="20">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="7">
+                  <TextBlock Text="DISPOSITIVO ACTUAL" FontSize="10" FontWeight="Bold" LetterSpacing="1.3" Foreground="#718076" />
+                  <TextBlock Text="{Binding SystemTitle}" FontSize="20" FontWeight="Bold" Foreground="#263A32" />
+                  <TextBlock Text="{Binding OperatingSystemDetail}" FontSize="12" Foreground="#768179" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding ProcessorDetail}" FontSize="12" Foreground="#768179" />
+                </StackPanel>
+                <Border Grid.Column="1" Background="#F0F4EC" CornerRadius="12" Padding="14,10" VerticalAlignment="Center">
+                  <TextBlock Text="LECTURA LOCAL" FontSize="10" FontWeight="Bold" Foreground="#45624D" />
+                </Border>
+              </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+              <Border Grid.Row="0" Grid.Column="0" Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="20">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="PROCESADOR" FontSize="10" FontWeight="Bold" LetterSpacing="1.2" Foreground="#718076" />
+                  <TextBlock Text="{Binding CpuValue}" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+                  <ProgressBar Value="{Binding CpuProgress}" Maximum="100" Height="6" Foreground="#69916C" Background="#E8ECE6" />
+                  <TextBlock Text="Uso total · lectura aproximada" FontSize="11" Foreground="#78837B" />
+                </StackPanel>
+              </Border>
+              <Border Grid.Row="0" Grid.Column="1" Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="20">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="MEMORIA" FontSize="10" FontWeight="Bold" LetterSpacing="1.2" Foreground="#718076" />
+                  <TextBlock Text="{Binding MemoryValue}" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+                  <ProgressBar Value="{Binding MemoryProgress}" Maximum="100" Height="6" Foreground="#89A66E" Background="#E8ECE6" />
+                  <TextBlock Text="{Binding MemoryDetail}" FontSize="11" Foreground="#78837B" />
+                </StackPanel>
+              </Border>
+              <Border Grid.Row="1" Grid.Column="0" Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="20">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="ALMACENAMIENTO" FontSize="10" FontWeight="Bold" LetterSpacing="1.2" Foreground="#718076" />
+                  <TextBlock Text="{Binding DiskValue}" FontSize="25" FontWeight="Bold" Foreground="#263A32" />
+                  <TextBlock Text="{Binding DiskDetail}" FontSize="11" Foreground="#78837B" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="20">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="INICIO DE WINDOWS" FontSize="10" FontWeight="Bold" LetterSpacing="1.2" Foreground="#718076" />
+                  <TextBlock Text="{Binding StartupCount}" FontSize="25" FontWeight="Bold" Foreground="#263A32" />
+                  <TextBlock Text="Elementos activos de esta cuenta" FontSize="11" Foreground="#78837B" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <StackPanel Spacing="12">
+              <TextBlock Text="Acciones disponibles" FontSize="18" FontWeight="Bold" Foreground="#263A32" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Border Grid.Column="0" Background="#EAF0E7" CornerRadius="14" Padding="18">
+                  <StackPanel Spacing="12">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Revisar el inicio" FontSize="16" FontWeight="Bold" Foreground="#294A3B" />
+                      <TextBlock Text="Consulta y desactiva aplicaciones solo para tu cuenta. Podrás restaurarlas desde aquí." FontSize="12" Foreground="#64756A" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Classes="primary" Content="Administrar aplicaciones" HorizontalAlignment="Left" Click="OnStartupClick" />
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="18">
+                  <StackPanel Spacing="12">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Ordenar el almacenamiento" FontSize="16" FontWeight="Bold" Foreground="#294A3B" />
+                      <TextBlock Text="Abre la herramienta de Windows. Biosfera no borrará archivos personales por ti." FontSize="12" Foreground="#64756A" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Classes="secondary" Content="Abrir ajustes de Windows" HorizontalAlignment="Left" Click="OnOpenStorageClick" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </StackPanel>
+
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsStartupVisible}" Spacing="20">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Aplicaciones de inicio" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Revisa qué se abre al iniciar sesión. Los cambios se limitan a esta cuenta y se pueden restaurar." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Background="#EDF3E9" CornerRadius="12" Padding="15">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding StartupCapabilityMessage}" FontSize="12" FontWeight="SemiBold" Foreground="#3C5A46" />
+                  <TextBlock Text="Antes de aplicar un cambio, Biosfera te muestra su alcance y pide confirmación." FontSize="11" Foreground="#64756A" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="secondary" Content="Actualizar lista" Click="OnRefreshStartupClick" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <Border IsVisible="{Binding HasPendingStartupAction}" Background="#FBF4E8" BorderBrush="#EAD7B9" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Confirma el cambio" FontWeight="Bold" FontSize="14" Foreground="#654C2F" />
+                <TextBlock Text="{Binding PendingStartupPrompt}" FontSize="12" Foreground="#725F47" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Button Classes="warning" Content="Confirmar cambio" Click="OnConfirmStartupClick" />
+                  <Button Classes="secondary" Content="Cancelar" Click="OnCancelStartupClick" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock IsVisible="{Binding IsStartupEmpty}" Text="No se encontraron elementos de inicio en las ubicaciones que revisa Biosfera. También puedes actualizar la lista." FontSize="13" Foreground="#718076" TextWrapping="Wrap" Margin="2,8" />
+            <ItemsControl ItemsSource="{Binding StartupEntries}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:StartupEntry">
+                  <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="5">
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="#263A32" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Source}" FontSize="11" Foreground="#718076" />
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Details}" FontSize="10" Foreground="#879188" TextTrimming="CharacterEllipsis" />
+                      <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding StateLabel}" FontSize="10" Foreground="#66766B" HorizontalAlignment="Right" />
+                        <Button Classes="secondary" Content="{Binding ToggleLabel}" Tag="{Binding Id}" Click="OnRequestStartupToggleClick" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsBrowsersVisible}" Spacing="20">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Navegadores" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Inventario local de Chrome, Edge y Firefox. Esta versión revisa presencia y procesos, pero no altera perfiles ni preferencias." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Background="#EDF3E9" CornerRadius="12" Padding="15">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Tus datos siguen en tu PC" FontSize="13" FontWeight="SemiBold" Foreground="#3C5A46" />
+                  <TextBlock Text="Abrir una carpeta no cambia su contenido. Cierra el navegador antes de revisar sus archivos." FontSize="11" Foreground="#64756A" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="secondary" Content="Volver a detectar" Click="OnRefreshBrowsersClick" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <ItemsControl ItemsSource="{Binding BrowserProfiles}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:BrowserProfile">
+                  <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="17" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="5">
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="#263A32" />
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Description}" FontSize="11" Foreground="#718076" />
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding ProfileStatus}" FontSize="10" Foreground="#879188" />
+                      <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Status}" FontSize="10" Foreground="#66766B" HorizontalAlignment="Right" />
+                        <Button Classes="secondary" Content="{Binding ActionLabel}" Tag="{Binding ProfilePath}" Click="OnOpenBrowserProfileClick" IsEnabled="{Binding HasProfile}" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsStorageVisible}" Spacing="20">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Almacenamiento" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Biosfera muestra el espacio disponible y te lleva a las herramientas del sistema para decidir qué limpiar." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="22">
+              <StackPanel Spacing="14">
+                <TextBlock Text="Espacio libre en la unidad del sistema" FontSize="13" Foreground="#718076" />
+                <TextBlock Text="{Binding DiskValue}" FontSize="34" FontWeight="Bold" Foreground="#263A32" />
+                <TextBlock Text="{Binding DiskDetail}" FontSize="12" Foreground="#68766D" />
+                <TextBlock Text="La limpieza de archivos puede ser irreversible. Por eso esta primera versión deja que revises las recomendaciones de Windows antes de borrar." FontSize="12" Foreground="#68766D" TextWrapping="Wrap" />
+                <Button Classes="primary" Content="Abrir Almacenamiento de Windows" HorizontalAlignment="Left" Click="OnOpenStorageClick" />
+              </StackPanel>
+            </Border>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsAiVisible}" Spacing="20">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Inteligencia local" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Asistencia sin enviar diagnósticos automáticamente. La conexión a proveedores de IA será optativa y separada de las funciones principales." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="14" Padding="22">
+              <StackPanel Spacing="12">
+                <Border Background="#F4EFE2" CornerRadius="18" Padding="10,5" HorizontalAlignment="Left"><TextBlock Text="EN PREPARACIÓN" FontSize="10" FontWeight="Bold" Foreground="#80643E" /></Border>
+                <TextBlock Text="Primero privacidad y control" FontSize="20" FontWeight="Bold" Foreground="#263A32" />
+                <TextBlock Text="La arquitectura prevista permite un modelo local o un proveedor externo con una clave introducida por el usuario. Ningún proveedor está conectado todavía y la app no solicita ni transmite claves API en esta versión." FontSize="13" Foreground="#68766D" TextWrapping="Wrap" LineHeight="20" />
+                <TextBlock Text="Criterios definidos: funcionamiento básico sin IA, uso explícito de proveedores, secretos guardados en el almacén seguro del sistema y ningún envío de métricas del PC por defecto." FontSize="13" Foreground="#68766D" TextWrapping="Wrap" LineHeight="20" />
+              </StackPanel>
+            </Border>
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+
+    <Grid x:Name="SplashOverlay" Grid.Row="0" Grid.RowSpan="2" Background="#F3F5EF" Panel.ZIndex="20">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
+        <Grid Width="320" Height="250">
+          <Ellipse x:Name="OuterOrbit" Width="272" Height="116" Stroke="#8DAA82" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="-22" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Ellipse x:Name="InnerOrbit" Width="216" Height="86" Stroke="#D2DDC8" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="24" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Ellipse x:Name="PlanetCore" Width="140" Height="140" Fill="#2E5B49" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><ScaleTransform ScaleX="0.82" ScaleY="0.82" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Ellipse Width="42" Height="26" Fill="#B7D09A" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15,4,0,0" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="-35" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Border Width="3" Height="48" Background="#E7EFE1" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="-1,24,0,0" RenderTransformOrigin="50%,50%">
+            <Border.RenderTransform><RotateTransform Angle="35" /></Border.RenderTransform>
+          </Border>
+          <Ellipse x:Name="OrbitDot" Width="11" Height="11" Fill="#C78F56" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.RenderTransform><TranslateTransform /></Ellipse.RenderTransform>
+          </Ellipse>
+        </Grid>
+        <TextBlock Text="Biosfera Hub" FontSize="29" FontWeight="Bold" Foreground="#263A32" HorizontalAlignment="Center" />
+        <TextBlock Text="Un ecosistema claro para cuidar tu PC." FontSize="13" Foreground="#6C7A70" HorizontalAlignment="Center" />
+        <Button Classes="secondary" Content="Omitir intro" Click="OnSkipIntroClick" HorizontalAlignment="Center" Margin="0,6,0,0" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>
