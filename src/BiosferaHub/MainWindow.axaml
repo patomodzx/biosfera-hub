@@ -97,6 +97,7 @@
           <StackPanel Grid.Row="0" Spacing="8">
             <TextBlock Text="TU EQUIPO" Foreground="#AFC3B5" FontSize="10" FontWeight="Bold" LetterSpacing="1.3" Margin="12,0,0,8" />
             <Button x:Name="DashboardButton" Classes="nav selected" Content="◉   Resumen" Click="OnDashboardClick" />
+            <Button x:Name="DiagnosticsButton" Classes="nav" Content="⌕   Diagnóstico" Click="OnDiagnosticsClick" />
             <Button x:Name="StartupButton" Classes="nav" Content="↗   Aplicaciones de inicio" Click="OnStartupClick" />
             <Button x:Name="BrowsersButton" Classes="nav" Content="◎   Navegadores" Click="OnBrowsersClick" />
             <Button x:Name="StorageButton" Classes="nav" Content="▤   Almacenamiento" Click="OnStorageClick" />
@@ -192,6 +193,40 @@
               </Grid>
             </StackPanel>
 
+            <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
+              <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsDiagnosticsVisible}" Spacing="20">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Diagnóstico del equipo" FontSize="28" FontWeight="Bold" Foreground="#263A32" />
+              <TextBlock Text="Observaciones locales y explicables sobre lecturas recientes. No hay puntuación mágica ni cambios automáticos." FontSize="14" Foreground="#68766D" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Background="#EDF3E9" CornerRadius="12" Padding="15">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Primero entender, luego decidir" FontSize="13" FontWeight="SemiBold" Foreground="#3C5A46" />
+                  <TextBlock Text="Los umbrales son orientativos. Una muestra alta no demuestra por sí sola un problema; Biosfera nunca cerrará procesos ni borrará archivos desde este panel." FontSize="11" Foreground="#64756A" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="secondary" Content="Actualizar diagnóstico" Click="OnRefreshDiagnosticsClick" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <ItemsControl ItemsSource="{Binding DiagnosticFindings}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:SystemFinding">
+                  <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="17" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="18" RowSpacing="8">
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="15" FontWeight="Bold" Foreground="#263A32" />
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Detail}" FontSize="12" Foreground="#68766D" TextWrapping="Wrap" />
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Status}" FontSize="10" FontWeight="SemiBold" Foreground="#45624D" HorizontalAlignment="Right" />
+                      <Button Grid.Row="2" Grid.Column="0" Classes="secondary" Content="{Binding ActionLabel}" Tag="{Binding TargetPage}" IsVisible="{Binding HasAction}" HorizontalAlignment="Left" Click="OnDiagnosticActionClick" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding DiagnosticsUpdatedText}" FontSize="11" Foreground="#879188" TextWrapping="Wrap" />
             <Border Background="#FFFFFF" BorderBrush="#E4E9E2" BorderThickness="1" CornerRadius="12" Padding="14">
               <TextBlock Text="{Binding NoticeText}" FontSize="12" Foreground="#526257" TextWrapping="Wrap" />
             </Border>
@@ -321,30 +356,53 @@
     </Grid>
 
     <Grid x:Name="SplashOverlay" Grid.Row="0" Grid.RowSpan="2" Background="#F3F5EF" Panel.ZIndex="20">
-      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
-        <Grid Width="320" Height="250">
-          <Ellipse x:Name="OuterOrbit" Width="272" Height="116" Stroke="#8DAA82" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+        <Canvas Width="360" Height="280">
+          <Ellipse x:Name="OuterOrbit" Width="300" Height="118" Stroke="#9CB291" StrokeThickness="1.6" Canvas.Left="30" Canvas.Top="78" Opacity="0" RenderTransformOrigin="50%,50%">
             <Ellipse.RenderTransform><RotateTransform Angle="-22" /></Ellipse.RenderTransform>
           </Ellipse>
-          <Ellipse x:Name="InnerOrbit" Width="216" Height="86" Stroke="#D2DDC8" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
-            <Ellipse.RenderTransform><RotateTransform Angle="24" /></Ellipse.RenderTransform>
+          <Ellipse x:Name="InnerOrbit" Width="246" Height="78" Stroke="#D0DCC8" StrokeThickness="1.2" Canvas.Left="57" Canvas.Top="98" Opacity="0" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="22" /></Ellipse.RenderTransform>
           </Ellipse>
-          <Ellipse x:Name="PlanetCore" Width="140" Height="140" Fill="#2E5B49" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
-            <Ellipse.RenderTransform><ScaleTransform ScaleX="0.82" ScaleY="0.82" /></Ellipse.RenderTransform>
+          <Ellipse x:Name="BiosphereCore" Width="138" Height="138" Canvas.Left="111" Canvas.Top="64" Opacity="0" RenderTransformOrigin="50%,50%">
+            <Ellipse.Fill>
+              <RadialGradientBrush GradientOrigin="0.32,0.28" Center="0.46,0.5">
+                <GradientStop Color="#99B989" Offset="0" />
+                <GradientStop Color="#47785B" Offset="0.55" />
+                <GradientStop Color="#234838" Offset="1" />
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.RenderTransform><ScaleTransform ScaleX="0.08" ScaleY="0.08" /></Ellipse.RenderTransform>
           </Ellipse>
-          <Ellipse Width="42" Height="26" Fill="#B7D09A" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15,4,0,0" RenderTransformOrigin="50%,50%">
-            <Ellipse.RenderTransform><RotateTransform Angle="-35" /></Ellipse.RenderTransform>
+          <Ellipse x:Name="BiosphereLand" Width="49" Height="29" Fill="#C4D7A1" Canvas.Left="160" Canvas.Top="95" Opacity="0" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="-32" /></Ellipse.RenderTransform>
           </Ellipse>
-          <Border Width="3" Height="48" Background="#E7EFE1" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="-1,24,0,0" RenderTransformOrigin="50%,50%">
-            <Border.RenderTransform><RotateTransform Angle="35" /></Border.RenderTransform>
+          <Ellipse Width="22" Height="14" Fill="#E6D5A7" Canvas.Left="190" Canvas.Top="150" Opacity="0.55" RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="28" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Ellipse x:Name="SeedOne" Width="36" Height="36" Canvas.Left="82" Canvas.Top="220" Opacity="0">
+            <Ellipse.Fill><RadialGradientBrush GradientOrigin="0.3,0.25"><GradientStop Color="#F0D5A5" Offset="0" /><GradientStop Color="#C78F56" Offset="1" /></RadialGradientBrush></Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="SeedTwo" Width="36" Height="36" Canvas.Left="162" Canvas.Top="228" Opacity="0">
+            <Ellipse.Fill><RadialGradientBrush GradientOrigin="0.3,0.25"><GradientStop Color="#D4E3B6" Offset="0" /><GradientStop Color="#698B61" Offset="1" /></RadialGradientBrush></Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="SeedThree" Width="36" Height="36" Canvas.Left="242" Canvas.Top="220" Opacity="0">
+            <Ellipse.Fill><RadialGradientBrush GradientOrigin="0.3,0.25"><GradientStop Color="#C8E1D6" Offset="0" /><GradientStop Color="#548A83" Offset="1" /></RadialGradientBrush></Ellipse.Fill>
+          </Ellipse>
+          <Border x:Name="CpuOrbitTile" Width="48" Height="48" Background="#FFFFFF" BorderBrush="#DDE5D8" BorderThickness="1" CornerRadius="14" Canvas.Left="25" Canvas.Top="111" Opacity="0">
+            <TextBlock Text="CPU" FontSize="10" FontWeight="Bold" Foreground="#45624D" HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
-          <Ellipse x:Name="OrbitDot" Width="11" Height="11" Fill="#C78F56" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Ellipse.RenderTransform><TranslateTransform /></Ellipse.RenderTransform>
-          </Ellipse>
-        </Grid>
-        <TextBlock Text="Biosfera Hub" FontSize="29" FontWeight="Bold" Foreground="#263A32" HorizontalAlignment="Center" />
-        <TextBlock Text="Un ecosistema claro para cuidar tu PC." FontSize="13" Foreground="#6C7A70" HorizontalAlignment="Center" />
-        <Button Classes="secondary" Content="Omitir intro" Click="OnSkipIntroClick" HorizontalAlignment="Center" Margin="0,6,0,0" />
+          <Border x:Name="BrowserOrbitTile" Width="48" Height="48" Background="#FFFFFF" BorderBrush="#DDE5D8" BorderThickness="1" CornerRadius="14" Canvas.Left="287" Canvas.Top="93" Opacity="0">
+            <TextBlock Text="WEB" FontSize="10" FontWeight="Bold" Foreground="#45624D" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Border x:Name="StartupOrbitTile" Width="48" Height="48" Background="#FFFFFF" BorderBrush="#E8DDC9" BorderThickness="1" CornerRadius="14" Canvas.Left="156" Canvas.Top="220" Opacity="0">
+            <TextBlock Text="INICIO" FontSize="8" FontWeight="Bold" Foreground="#80643E" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Ellipse x:Name="OrbitDot" Width="9" Height="9" Fill="#C78F56" Canvas.Left="175" Canvas.Top="127" Opacity="0" />
+        </Canvas>
+        <TextBlock x:Name="IntroTitle" Text="Biosfera Hub" FontSize="29" FontWeight="Bold" Foreground="#263A32" HorizontalAlignment="Center" Opacity="0" />
+        <TextBlock x:Name="IntroSubtitle" Text="Un ecosistema claro para cuidar tu PC." FontSize="13" Foreground="#6C7A70" HorizontalAlignment="Center" Opacity="0" />
+        <Button Classes="secondary" Content="Omitir intro" Click="OnSkipIntroClick" HorizontalAlignment="Center" Margin="0,8,0,0" />
       </StackPanel>
     </Grid>
   </Grid>

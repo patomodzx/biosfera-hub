@@ -7,13 +7,12 @@
 ## Qué incluye esta versión
 
 - Panel local con lecturas de CPU, memoria y espacio de la unidad del sistema.
+- Diagnóstico local orientativo con explicaciones para CPU, memoria, almacenamiento, inicio y perfiles; no muestra una puntuación artificial ni aplica arreglos por su cuenta.
 - Inventario de perfiles locales de Chrome, Edge y Firefox. Solo detecta y permite abrir carpetas; no borra ni altera perfiles.
 - Revisión de elementos de inicio de la cuenta actual de Windows. El usuario confirma cada operación y Biosfera guarda la información necesaria para restaurar entradas del Registro o accesos directos de la carpeta Inicio.
 - Acceso a la página de almacenamiento de Windows, donde el usuario revisa las opciones del sistema antes de eliminar archivos.
-- Introducción animada vectorial breve, con opción para omitirla.
+- Introducción vectorial nativa: tres esferas rebotan y se reúnen para formar la biosfera; después aparecen iconos orbitales y el nombre. Dura unos 4,4 segundos y se puede omitir.
 - Bitácora local de acciones. Las funciones básicas no requieren cuenta, proveedor de IA ni conexión a una API.
-
-El proyecto incluye un [prompt para generar una intro cinematográfica de Biosfera Hub](docs/intro-video-prompt.md). Cuando exista un MP4 final, se podrá integrar y medir su peso y duración antes de sustituir la animación vectorial ligera.
 
 La administración de inicio se limita a `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` y a la carpeta Inicio del usuario. No requiere elevar privilegios ni modifica servicios, tareas programadas, políticas de equipo o cuentas de otras personas. Biosfera no ofrece todavía una función de limpieza automática.
 
@@ -45,6 +44,8 @@ La CI pública también comprueba la compilación en Linux y Windows. Todavía n
 
 Biosfera Hub busca una identidad propia inspirada en ecosistemas y herramientas de escritorio claras: verdes naturales, superficies cálidas, acentos moderados y animaciones breves. La referencia visual de Quantum Linux compartida durante el desarrollo se usa solo para extraer ideas generales de composición, controles rápidos y transiciones. Biosfera no reutiliza sus logotipos, marca, código ni recursos.
 
+La intro nativa adapta la idea aportada por PatoModzX de pequeñas esferas que rebotan y se reúnen para formar una biosfera, con iconos orbitales antes de mostrar la marca. No copia la lámpara ni la identidad de Pixar. El archivo HTML recibido genera sonido mediante Web Audio y está programado para once segundos; para evitar audio irregular y una espera larga, esta versión usa una animación nativa silenciosa y ligera. La evaluación queda documentada en [`docs/trailer-review.md`](docs/trailer-review.md).
+
 Principios de implementación:
 
 1. **Privilegios mínimos:** operar solo en el ámbito del usuario cuando sea suficiente.
@@ -61,7 +62,7 @@ La dirección prevista, sujeta a revisión y pruebas, es añadir diagnósticos e
 
 - `src/BiosferaHub/MainWindow.axaml`: interfaz y composición visual.
 - `src/BiosferaHub/ViewModels`: estado de presentación y coordinación de comandos.
-- `src/BiosferaHub/Services`: monitorización local, inventario de navegadores, almacenamiento, bitácora y gestor de inicio.
+- `src/BiosferaHub/Services`: monitorización local, diagnóstico, inventario de navegadores, almacenamiento, bitácora y gestor de inicio.
 - `src/BiosferaHub/Models`: datos presentados por la interfaz.
 
 ## Autoría, licencia y contribuciones
@@ -70,4 +71,4 @@ La implementación original de este repositorio se publica bajo MIT con aviso de
 
 Quienes contribuyan conservan los derechos sobre sus aportaciones y, al enviar cambios, las ofrecen bajo la licencia MIT del proyecto. Se reconocerá su autoría en el historial y en las notas de versión cuando corresponda. No se atribuyen de antemano a PatoModzX derechos sobre contribuciones futuras de terceros. Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Los paquetes y recursos de terceros mantienen sus propias licencias. Consulta [`docs/research-and-sources.md`](docs/research-and-sources.md) para las referencias de diseño y [`docs/design-inspiration.md`](docs/design-inspiration.md) para el análisis del video.
+Los paquetes y recursos de terceros mantienen sus propias licencias. Consulta [`docs/research-and-sources.md`](docs/research-and-sources.md) para las referencias de diseño, [`docs/design-inspiration.md`](docs/design-inspiration.md) para el análisis del video de Quantum Linux y [`docs/intro-video-prompt.md`](docs/intro-video-prompt.md) para el prompt creativo.

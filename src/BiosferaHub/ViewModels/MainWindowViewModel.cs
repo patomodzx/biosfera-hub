@@ -12,6 +12,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 {
     private readonly SystemMonitorService _monitor = new();
     private readonly BrowserInventoryService _browserInventory = new();
+    private readonly SystemDiagnosticService _diagnosticService = new();
     private readonly IStartupManager _startupManager;
     private string _currentPage = "dashboard";
     private string _noticeText = "Todo se analiza localmente en este dispositivo.";
@@ -21,6 +22,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     private string? _pendingStartupId;
     private string _pendingStartupName = string.Empty;
     private string _pendingStartupPrompt = string.Empty;
+    private string _diagnosticsUpdatedText = "Aún no se ha ejecutado el diagnóstico.";
 
     public MainWindowViewModel()
     {
@@ -35,6 +37,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 
     public ObservableCollection<StartupEntry> StartupEntries { get; } = new();
     public ObservableCollection<BrowserProfile> BrowserProfiles { get; } = new();
+    public ObservableCollection<SystemFinding> DiagnosticFindings { get; } = new();
 
     public string SystemTitle { get; }
     public string SystemSubtitle { get; }
@@ -52,6 +55,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(IsBrowsersVisible));
                 OnPropertyChanged(nameof(IsAiVisible));
                 OnPropertyChanged(nameof(IsStorageVisible));
+                OnPropertyChanged(nameof(IsDiagnosticsVisible));
             }
         }
     }
@@ -61,6 +65,12 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     public bool IsBrowsersVisible => CurrentPage == "browsers";
     public bool IsAiVisible => CurrentPage == "ai";
     public bool IsStorageVisible => CurrentPage == "storage";
+    public bool IsDiagnosticsVisible => CurrentPage == "diagnostics";
+    public string DiagnosticsUpdatedText
+    {
+        get => _diagnosticsUpdatedText;
+        private set => Set(ref _diagnosticsUpdatedText, value);
+    }
 
     public string NoticeText
     {
@@ -101,10 +111,12 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 
     public void Navigate(string page)
     {
-        if (page is "dashboard" or "startup" or "browsers" or "ai" or "storage")
+        if (page is "dashboard" or "startup" or "browsers" or "ai" or "storage" or "diagnostics")
             CurrentPage = page;
         if (page == "startup")
             _ = RefreshStartupAsync();
+        if (page == "diagnostics")
+            _ = RefreshDiagnosticsAsync();
     }
 
     public async Task InitializeAsync()
@@ -159,6 +171,24 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         BrowserProfiles.Clear();
         foreach (var profile in _browserInventory.ReadProfiles())
             BrowserProfiles.Add(profile);
+    }
+
+    public async Task RefreshDiagnosticsAsync(CancellationToken cancellationToken = default)
+    {
+        await RefreshSystemAsync(cancellationToken);
+        await RefreshStartupAsync(cancellationToken);
+        RefreshBrowsers();
+
+        var findings = _diagnosticService.Analyze(
+            _snapshot,
+            StartupEntries.Count(item => item.IsEnabled),
+            BrowserProfiles.Count(item => item.HasProfile),
+            OperatingSystem.IsWindows());
+        DiagnosticFindings.Clear();
+        foreach (var finding in findings)
+            DiagnosticFindings.Add(finding);
+        DiagnosticsUpdatedText = $"Actualizado {DateTimeOffset.Now:HH:mm:ss} · reglas locales orientativas · sin cambios automáticos";
+        SetNotice("Diagnóstico local actualizado. No se modificó el sistema.");
     }
 
     public void RequestStartupToggle(string? entryId)
